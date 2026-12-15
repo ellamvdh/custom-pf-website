@@ -25,7 +25,7 @@ main {
 }
 @media (max-width: 1000px) {
     main{
-        padding-top: 60px;
+        padding-top: 45px;
     }
 }
 footer{
@@ -154,8 +154,6 @@ nav{
         max-width: none;
         display: block;
     }
-    body{ padding-top: 60px; }
-    html{ scroll-padding-top: 60px; }
 }
 a:link {
     color: inherit;
