@@ -347,12 +347,7 @@ a:active {
     flex-direction: column;   /* dit is de sleutel */
     
 }
-@media(max-width: 1000px){
-    .contact-boxes{
-        font-size: 0.7em;
-        gap:10px;
-    }
-}
+
 .contact-links{
     background-color: rgb(29, 29, 29);
     flex: 1;
@@ -364,15 +359,27 @@ a:active {
     display: flex;
     align-items: center;
 }
+
+
 @media (max-width: 1000px) {
-  .contact-boxes {
-    flex-direction: column;
-  }
-  .contact-links{
+    .contact-links{
     padding:15px;
   }
+    .contact-boxes{
+        margin: 20px 15px 60px 15px;
+        font-size: 0.9em;       /* the 0.7em from the 1000px query is tiny on a phone */
+        flex-direction: column;
+    }
+    .contact-boxes-seperated{
+        padding: 20px 15px;
+    }
+    .email-button{
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 8px;
+        font-size: 0.85rem;
+    }
 }
-
 .contact-email-icon{
     width: 30px;
     margin-top: 60px;
