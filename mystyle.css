@@ -391,8 +391,48 @@ a:active {
     display: flex;
     justify-content: flex-start;
     margin: 0px 50px;
-    
+
 }
+/* Desktop */
+.project-dropdown {
+    display: none;
+}
+
+.project-buttons {
+    display: flex;
+}
+
+/* Mobile */
+@media (max-width: 750px) {
+
+    .project-buttons {
+        display: none;
+    }
+
+     .project-buttons {
+        display: none !important;
+    }
+
+    .project-dropdown {
+        display: block !important;
+        width: calc(100% - 40px);
+        margin: 0 20px;
+        padding: 12px;
+        background-color: #252525;
+        color: white;
+        border: 1px solid #DCD0FF;
+        font-family: inherit;
+        font-size: 16px;
+        cursor: pointer;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+}
+
+
+
+
 .project-buttons:hover{
     cursor: pointer;
 }
@@ -507,6 +547,10 @@ a:active {
     display: flex;
     flex-direction: row;
 }
+.contribution-section-gone{
+    display: flex;
+    flex-direction: column;
+}
 .project-contribution{
     background-color: rgb(29,29,29);
     border-radius: 20px;
@@ -514,6 +558,14 @@ a:active {
     margin-top: 20px;
     margin-bottom: 20px;
     margin-right: 20px;
+}
+
+.project-contribution-gone{
+    background-color: rgb(29,29,29);
+    border-radius: 20px;
+    padding:10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
 }
 
 .project-contribution-text {

@@ -39,10 +39,10 @@
     <br><br><br>
     <p id = "projects" class = "lilac-text text-center text-mid" data-description="projectText"> Mijn Projecten</p>
 
-    <div class = "project-buttons">
+    <!-- <div class = "project-buttons">
         <a class= "active buttons-project white-text"data-name="all" data-description="showAll">Show All</a>
         <a class= "buttons-project white-text"data-name="Unity">Unity</a>
-        <!-- <a class= "buttons-project white-text"data-name="Unreal Engine">Unreal Engine</a> -->
+        <a class= "buttons-project white-text"data-name="Unreal">Unreal Engine</a>
         <a class= "buttons-project white-text"data-name="Godot">Godot</a>
         <a class= "buttons-project white-text"data-name="Web">Web</a>
         <a class= "buttons-project white-text"data-name="C++">C++</a>
@@ -50,13 +50,64 @@
         
         
 
+    </div> -->
+    <!-- <div class="project-filter">
+
+
+    <div class="project-buttons" id="projectButtons">
+        <a class="active buttons-project white-text" data-name="all" data-description="showAll">Show All</a>
+        <a class="buttons-project white-text" data-name="Unity">Unity</a>
+        <a class="buttons-project white-text" data-name="Unreal">Unreal Engine</a>
+        <a class="buttons-project white-text" data-name="Godot">Godot</a>
+        <a class="buttons-project white-text" data-name="Web">Web</a>
+        <a class="buttons-project white-text" data-name="C++">C++</a>
+        <a class="buttons-project white-text" data-name="Game Jam">Game Jam</a>
+    </div>
+</div> -->
+
+<div class="project-filter">
+
+    <!-- Mobile dropdown -->
+    <select id="projectDropdown" class="project-dropdown">
+        <option value="all">Show All</option>
+        <option value="Unity">Unity</option>
+        <option value="Unreal">Unreal Engine</option>
+        <option value="Godot">Godot</option>
+        <option value="Web">Web</option>
+        <option value="C++">C++</option>
+        <option value="Game Jam">Game Jam</option>
+    </select>
+
+    <!-- Desktop buttons -->
+    <div class="project-buttons" id="projectButtons">
+        <a class="active buttons-project white-text" data-name="all">Show All</a>
+        <a class="buttons-project white-text" data-name="Unity">Unity</a>
+        <a class="buttons-project white-text" data-name="Unreal">Unreal Engine</a>
+        <a class="buttons-project white-text" data-name="Godot">Godot</a>
+        <a class="buttons-project white-text" data-name="Web">Web</a>
+        <a class="buttons-project white-text" data-name="C++">C++</a>
+        <a class="buttons-project white-text" data-name="Game Jam">Game Jam</a>
     </div>
 
+</div>
 
     
     <div class="project-parent">
 
-       
+
+        <div class="div1 lilac-text">
+            <a href="ClimbSafley.html" >
+                <img class= "project-img" src="images/Climb Safley.png" alt="Climb Safley" data-name="Unreal">
+            </a>
+                <div><b>Climb Safley</b></div>
+                <div data-description="ClimbSafely"></div>
+            <br>
+            <div class ="project-tags">
+                <div class="project-tag">Unreal</div>
+                <div class="project-tag">Serious Game</div>
+                <div class="project-tag">Database & API</div>
+            </div>
+        </div>
 
         <div class="div1 lilac-text">
             <a href="BodyInvader.html" >
@@ -231,126 +282,231 @@
     </footer>
     <script>
         
-        let language = localStorage.getItem("language") || "Dutch";
         
-        let languageIMG= document.getElementById("englishButtonPNG");
-        const languageButton = document.getElementById("language-button");
-        let info; //the found json data
+// =====================================
+// LANGUAGE SETTINGS
+// =====================================
 
-        let AboutMe = document.querySelector('[data-description="about-me"]');
-        let ProjectText = document.querySelector('[data-description="projectText"]');
-        let ShowAll = document.querySelector('[data-description="showAll"]');
-        let MasksEye = document.querySelector('[data-description="puzzelgame"]');
-        let NJG = document.querySelector('[data-description="njg"]');
-        let touchTable = document.querySelector('[data-description="touchTable"]');
-        let saveChristmas = document.querySelector('[data-description="saveChristmas"]');
-        let replayPlatformer = document.querySelector('[data-description="replayPlatformer"]')
-        let portingTag = document.querySelector('[data-description="porting"]')
-        let cppGame = document.querySelector('[data-description="cppGame"]');
-        // let discoShooter = document.querySelector('[data-description="discoShooter"]');
-        let GhostShooter = document.querySelector('[data-description="GhostShooter"]');
-        //let CafeGame = document.querySelector('[data-description="cafeMiniGame"]');
-        let ButterflyGarden =document.querySelector('[data-description="ButterflyGarden"]');
-        let BodyInvader = document.querySelector('[data-description="BodyInvader"]');
+let language = localStorage.getItem("language") || "Dutch";
 
-        //general
-        let github = document.querySelector('[data-description="githubActivity"]');
-        let rechten = document.querySelector('[data-description="rechten"]');
-        let portfolioNAV = document.querySelector('[data-name="portfolioNAV"]');
-        let projectsNAV = document.querySelector('[data-name="projectsNav"]');
-        let aboutMeNAV = document.querySelector('[data-name="AboutMeNAV"]');
-        let contectMeNAV = document.querySelector('[data-name="ContactMeNAV"]');
+const languageIMG = document.getElementById("englishButtonPNG");
+const languageButton = document.getElementById("language-button");
+
+const dropdown = document.getElementById("projectDropdown");
+
+let info = null;
 
 
-        
-        
-        
-        function loadDutch(){
-            // AboutText.textContent=info["Dutch"]["aboutText"];
-            AboutMe.textContent = info["Dutch"]["Index"]["aboutMe"];
-            ProjectText.textContent = info["Dutch"]["Index"]["projectText"];
-            ShowAll.textContent = info["Dutch"]["Index"]["showAll"];
-            MasksEye.textContent = info["Dutch"]["Index"]["masksEye"];
-            NJG.textContent = info["Dutch"]["Index"]["njg"];
-            touchTable.textContent = info["Dutch"]["Index"]["TouchTable"];
-            saveChristmas.textContent = info["Dutch"]["Index"]["saveChristmas"]
-            replayPlatformer.textContent = info["Dutch"]["Index"]["replayPlatformer"]
-            portingTag.textContent = info["Dutch"]["Index"]["portingTag"];
-            cppGame.textContent = info["Dutch"]["Index"]["cppGame"];
-            //discoShooter.textContent = info["Dutch"]["Index"]["discoShooter"];
-            GhostShooter.textContent = info["Dutch"]["Index"]["ghostShooter"];
-            //CafeGame.textContent = info["Dutch"]["Index"]["cafeMiniGame"];
-            ButterflyGarden.textContent = info["Dutch"]["Index"]["Butterfly"];
-            github.textContent = info["Dutch"]["Index"]["githubActivty"];
-            BodyInvader.textContent = info["Dutch"]["Index"]["BodyInvader"];
+// Safely change text of an HTML element
+function setText(selector, value) {
 
-            //general
-            rechten.textContent = info["Dutch"]["General"]["rechtenVoorbehouden"];
-            portfolioNAV.textContent = info["Dutch"]["General"]["nav"]["portfolio"];
-            projectsNAV.textContent = info["Dutch"]["General"]["nav"]["projects"];
-            aboutMeNAV.textContent = info["Dutch"]["General"]["nav"]["about me"];
-            contectMeNAV.textContent = info["Dutch"]["General"]["nav"]["contact me"];
-            
+    const element = document.querySelector(selector);
 
-
-        }
-        function loadEnglish(){
-            AboutMe.textContent = info["English"]["Index"]["aboutMe"];
-            ProjectText.textContent = info["English"]["Index"]["projectText"];
-            ShowAll.textContent = info["English"]["Index"]["showAll"];
-            MasksEye.textContent = info["English"]["Index"]["masksEye"];
-            NJG.textContent = info["English"]["Index"]["njg"];
-            touchTable.textContent = info["English"]["Index"]["TouchTable"];
-            saveChristmas.textContent = info["English"]["Index"]["saveChristmas"]
-            replayPlatformer.textContent = info["English"]["Index"]["replayPlatformer"]
-            portingTag.textContent = info["English"]["Index"]["portingTag"];
-            cppGame.textContent = info["English"]["Index"]["cppGame"];
-            //discoShooter.textContent = info["English"]["Index"]["discoShooter"];
-            GhostShooter.textContent = info["English"]["Index"]["ghostShooter"];
-            //CafeGame.textContent = info["English"]["Index"]["cafeMiniGame"];
-            ButterflyGarden.textContent = info["English"]["Index"]["Butterfly"];
-            github.textContent = info["English"]["Index"]["githubActivty"];
-            BodyInvader.textContent = info["English"]["Index"]["BodyInvader"];
-
-            //general
-            rechten.textContent = info["English"]["General"]["rechtenVoorbehouden"];
-            portfolioNAV.textContent = info["English"]["General"]["nav"]["portfolio"];
-            projectsNAV.textContent = info["English"]["General"]["nav"]["projects"];
-            aboutMeNAV.textContent = info["English"]["General"]["nav"]["about me"];
-            contectMeNAV.textContent = info["English"]["General"]["nav"]["contact me"];
-
-            
-        }
-        //fetch json and set initial data
-        fetch('./aboutMe.json')
-        .then(res => res.json())
-        .then(data=>{
-            //about text
-            info = data;
-            if(language == "Dutch"){
-                loadDutch();
-                languageIMG.src = "images/eng.png"
-            }else {
-                loadEnglish();
-                languageIMG.src = "images/nl.png"
-            }
-        })
-
-        //if button is clicked chnage the language
-        languageButton.onclick = function(){
-        if(language == "Dutch"){
-            language = "English";
-            languageIMG.src = "images/nl.png"
-            loadEnglish();
-        }else if(language == "English"){
-            language = "Dutch";
-            languageIMG.src = "images/eng.png"
-            loadDutch();
-        }
-        //save in local storgage for other pages too
-         localStorage.setItem("language", language);
-        
+    if (element && value !== undefined && value !== null) {
+        element.textContent = value;
     }
+
+}
+
+
+// =====================================
+// LOAD LANGUAGE
+// =====================================
+
+function loadLanguage(selectedLanguage) {
+
+    if (!info) {
+        console.error("Language data has not loaded yet.");
+        return;
+    }
+
+    const index = info[selectedLanguage].Index;
+    const general = info[selectedLanguage].General;
+
+
+    // About me and project descriptions
+    setText('[data-description="about-me"]', index.aboutMe);
+    setText('[data-description="projectText"]', index.projectText);
+    setText('[data-description="showAll"]', index.showAll);
+
+    setText('[data-description="puzzelgame"]', index.masksEye);
+    setText('[data-description="njg"]', index.njg);
+    setText('[data-description="touchTable"]', index.TouchTable);
+    setText('[data-description="saveChristmas"]', index.saveChristmas);
+    setText('[data-description="replayPlatformer"]', index.replayPlatformer);
+    setText('[data-description="porting"]', index.portingTag);
+    setText('[data-description="cppGame"]', index.cppGame);
+    setText('[data-description="GhostShooter"]', index.ghostShooter);
+    setText('[data-description="ButterflyGarden"]', index.Butterfly);
+    setText('[data-description="githubActivity"]', index.githubActivty);
+    setText('[data-description="BodyInvader"]', index.BodyInvader);
+    setText('[data-description="ClimbSafely"]', index.ClimbSafely);
+
+
+    // General website text
+    setText('[data-description="rechten"]', general.rechtenVoorbehouden);
+
+    setText('[data-name="portfolioNAV"]', general.nav.portfolio);
+    setText('[data-name="projectsNav"]', general.nav.projects);
+    setText('[data-name="AboutMeNAV"]', general.nav["about me"]);
+    setText('[data-name="ContactMeNAV"]', general.nav["contact me"]);
+
+
+    // Translate Show All in the mobile dropdown
+    const showAllOption = document.querySelector(
+        '#projectDropdown option[value="all"]'
+    );
+
+    if (showAllOption) {
+        showAllOption.textContent = index.showAll;
+    }
+
+
+    // Change language button image
+    if (selectedLanguage === "Dutch") {
+        languageIMG.src = "images/eng.png";
+    } else {
+        languageIMG.src = "images/nl.png";
+    }
+
+}
+
+
+// =====================================
+// FETCH LANGUAGE JSON
+// =====================================
+
+fetch("./aboutMe.json")
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Could not load aboutMe.json");
+        }
+
+        return response.json();
+
+    })
+
+    .then(data => {
+
+        info = data;
+
+        loadLanguage(language);
+
+    })
+
+    .catch(error => {
+
+        console.error("Error loading language JSON:", error);
+
+    });
+
+
+// =====================================
+// LANGUAGE BUTTON
+// =====================================
+
+languageButton.addEventListener("click", () => {
+
+    if (!info) return;
+
+    if (language === "Dutch") {
+        language = "English";
+    } else {
+        language = "Dutch";
+    }
+
+    localStorage.setItem("language", language);
+
+    loadLanguage(language);
+
+});
+
+
+// =====================================
+// PROJECT FILTER
+// =====================================
+
+// Desktop buttons
+const filterButtons = document.querySelectorAll(".buttons-project");
+
+// All project cards
+const projects = document.querySelectorAll(".project-parent .div1");
+
+
+// Filter projects
+function filterProjects(category) {
+
+    projects.forEach(project => {
+
+        const projectImage = project.querySelector("img");
+
+        if (!projectImage) return;
+
+        const projectCategory = projectImage.dataset.name;
+
+        if (category === "all" || projectCategory === category) {
+
+            project.style.display = "";
+
+        } else {
+
+            project.style.display = "none";
+
+        }
+
+    });
+
+
+    // Update active desktop button
+    filterButtons.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.name === category
+        );
+
+    });
+
+
+    // Update mobile dropdown
+    if (dropdown) {
+        dropdown.value = category;
+    }
+
+}
+
+
+// =====================================
+// DESKTOP FILTER BUTTONS
+// =====================================
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterProjects(button.dataset.name);
+
+    });
+
+});
+
+
+// =====================================
+// MOBILE DROPDOWN
+// =====================================
+
+if (dropdown) {
+
+    dropdown.addEventListener("change", () => {
+
+        filterProjects(dropdown.value);
+
+    });
+
+}
+
     </script>
 </body>
 </html>

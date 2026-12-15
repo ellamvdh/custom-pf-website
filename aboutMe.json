@@ -23,6 +23,7 @@
                             "Cross-platform development",
                             "Prototyping, debugging, testen",
                             "Git & Version Control"]
+                            
         },
         "Index":{
             "aboutMe" :"Ik bouw interactieve games voor verschillende hardware",
@@ -40,7 +41,9 @@
             "cafeMiniGame": "VR-café met mini-game en interactie",
             "Butterfly": "Interactieve vlinderinstallatie",
             "githubActivty":"Mijn GitHub Activiteit",
-            "BodyInvader" :"Actiespel over het overnemen van een lichaam"
+            "BodyInvader" :"Actiespel over het overnemen van een lichaam",
+            "ClimbSafely": "Veilig een hoogespanningsmast beklimmen"
+            
         },
         "MasksEye":{
             "mini-description":"-Puzzelgame waar je maskers gebruikt-",
@@ -327,6 +330,39 @@
                 "Audio": 
                 [ "Geluidseffecten toegevoegd om de gameplay en feedback te verbeteren." ] 
             }
+        },
+        "ClimbSafley":{
+            "mini-description":"-Serious Game over een hoogespanningsmast beklimmen-",
+            "max-description":"Ik heb een serious game ontwikkeld waarin spelers leren hoe ze veilig een hoogspanningsmast kunnen beklimmen. Het doel van de game is om spelers bewust te maken van het klimproces en de bijbehorende veiligheidsmaatregelen. Tijdens de ontwikkeling heb ik onderzocht hoe het beklimmen van deze constructies er in de praktijk aan toegaat, zodat de ervaring zo realistisch en leerzaam mogelijk zou worden.\n\nDit was mijn eerste project met Unreal Engine. Ik heb voornamelijk met Blueprints gewerkt voor de gameplaymechanics en C++ gebruikt om de game te verbinden met een API. Daarnaast heb ik gewerkt met databases en API's om spelersgegevens op te slaan en op te halen via een webportaal.\n\nDoor dit project heb ik mijn eerste ervaring opgedaan met Unreal Engine, het combineren van C++ met Blueprints en het werken met API's en databases. Het heeft mij de mogelijkheid gegeven om mijn technische vaardigheden verder te ontwikkelen en tegelijkertijd te leren hoe je een serious game met een praktisch educatief doel maakt.",
+
+            "details":[
+                "Uitgekomen: November 2026",
+                "Engine: Unreal",
+                "Taal: Blueprints",
+                "Teamgrootte: 1",
+                "Rol: Developer",
+                "Tijd: 8 weken"
+            ],
+            "contributions": {
+                "Gameplay & Interactions": [
+                    "Interacties met objecten en onderdelen van de hoogspanningsmast ontwikkeld en geïmplementeerd.",
+                    "Characteranimaties geïmplementeerd om de bewegingen van de speler te ondersteunen."
+                ],
+                "UI & User Experience": [
+                    "De gebruikersinterface (UI) van de game geprogrammeerd.",
+                    "Menu ontwikkeld waarin gebruikers hun persoonlijke gegevens kunnen invullen.",
+                    "Resultatenoverzicht aan het einde van de game geïmplementeerd."
+                ],
+                "API & Database": [
+                    "API-implementatie in C++ ontwikkeld om gegevens uit te wisselen.",
+                    "Database opgezet voor het opslaan van gebruikersgegevens en spelresultaten.",
+                    "Webportaal ontwikkeld en gekoppeld aan de API."
+                ],
+                "Webportaal & Resultaten": [
+                    "Overzicht van spelresultaten ontwikkeld binnen het webportaal.",
+                    "Koppeling gerealiseerd tussen de resultaten van de game en het webportaal."
+                ]
+            }
         }
     },
     "English":{
@@ -370,7 +406,8 @@
             "cafeMiniGame": "VR-café with mini-game and interaction",
             "githubActivty":"My GitHub Activity",
             "Butterfly":"Interactive butterfly exhibit",
-            "BodyInvader" :"Action game about taking over a body"
+            "BodyInvader" :"Action game about taking over a body",
+            "ClimbSafely": "Safely climb a high-voltage tower"
 
         },
         "MasksEye":{
@@ -659,6 +696,42 @@
                 "Audio": 
                 [ "Added sound effects to enhance gameplay and feedback." ] 
             }
+        },
+        "ClimbSafley":{
+            "mini-description":"-Serious game about safely climbing a high-voltage tower-",
+            "max-description":"I created a serious game in which players learn how to safely climb a high-voltage electricity pylon. The goal of the game is to educate players about the climbing process and the safety precautions involved. During development, I researched how climbing these structures works in real life to make the experience as realistic and informative as possible.\n\nThis was my first project using Unreal Engine. I primarily worked with Blueprints for the game mechanics and used C++ to connect the game to an API. I also worked with databases and APIs to store and retrieve player data through a web portal. \n\n Through this project, I gained my first experience with Unreal Engine, combining C++ with Blueprints, and working with APIs and databases. It allowed me to expand my technical skills while learning how to develop a serious game with a practical educational purpose.",
+
+            "details":[
+                "Released: November 2026",
+                "Engine: Unreal",
+                "Language: Blueprints",
+                "Team size: 1",
+                "Role: Developer",
+                "Duration: 8 weken"
+            ],
+            
+            "contributions": {
+                "Gameplay & Interactions": [
+                    "Developed and implemented interactions with objects and components of the high-voltage mast.",
+                    "Implemented character animations to support player movement."
+                ],
+                "UI & User Experience": [
+                    "Programmed the in-game user interface (UI).",
+                    "Developed a menu where users can enter their personal information.",
+                    "Implemented an end-of-game results overview."
+                ],
+                "API & Database": [
+                    "Implemented the API using C++ to enable data exchange.",
+                    "Set up the database to store user information and game results.",
+                    "Developed the web portal and connected it to the API."
+                ],
+                "Web Portal & Results": [
+                    "Developed a results overview within the web portal.",
+                    "Established a connection between in-game results and the web portal."
+                ]
+            }
+
+
         }
 
     }
